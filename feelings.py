@@ -1,5 +1,5 @@
 import pandas as pd
-import numpy as np
+import numpy as np 
 import re
 import nltk
 import seaborn as sns
@@ -262,3 +262,4 @@ elif sidebar_option == 'Model Selection':
 # Sentiment distribution plot option (Pie chart)
 elif sidebar_option == 'Sentiment Distribution':
     plot_sentiment_pie_chart()
+
