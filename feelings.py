@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import numpy as np 
 import re
@@ -20,7 +21,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Configure Gemini AI
-genai.configure(api_key="AIzaSyD7yvvskWyuzMypw9AyaGQ1BF54yNjIgl4")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-2.0-flash")
 
 # Download necessary NLTK resources
@@ -144,7 +145,7 @@ if sidebar_option == 'Sentiment Analysis with Gemini AI':
         Args:
         - model_name: The name of the model to be used.
         """
-        genai.configure(api_key="AIzaSyD7yvvskWyuzMypw9AyaGQ1BF54yNjIgl4")  # Replace with your actual API key
+        genai.configure(api_key=os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY"))  # Replace with your actual API key
         return genai.GenerativeModel(model_name)
 
     # Function to analyze sentiment using the selected Gemini model
